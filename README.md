@@ -1,6 +1,3 @@
-# calendrier-avent-2026
-mes deux calendriers de l'avant
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
