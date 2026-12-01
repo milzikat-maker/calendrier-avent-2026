@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
@@ -102,10 +102,22 @@ daughter:[
 };
 
 let current="son";
+
 const today=new Date();
-const activeDate=today.getFullYear()===2026&&today.getMonth()===11;
-const unlocked=activeDate?today.getDate():0;
-const opened={son:[],daughter:[]};
+const activeDate=today.getFullYear()===2026 && today.getMonth()===11;
+const unlocked=activeDate ? today.getDate() : 0;
+
+// Récupération des cases déjà ouvertes
+const saved=JSON.parse(localStorage.getItem("calendrierAmour") || '{"son":[],"daughter":[]}');
+
+const opened={
+  son:saved.son || [],
+  daughter:saved.daughter || []
+};
+
+function saveOpened(){
+  localStorage.setItem("calendrierAmour",JSON.stringify(opened));
+}
 
 function selectCalendar(person){
  current=person;
@@ -134,7 +146,10 @@ function draw(){
  });
 }
 function openMessage(n){
- if(!opened[current].includes(n))opened[current].push(n);
+ if(!opened[current].includes(n)){
+  opened[current].push(n);
+  saveOpened();
+}
  const letter=document.getElementById("letter");
  letter.textContent="💌\n\n"+messages[current][n-1]+"\n\nAvec tout mon amour,\nMaman ❤️";
  letter.classList.add("visible");
