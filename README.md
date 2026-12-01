@@ -21,7 +21,31 @@ nav button{flex:1}
 #letter{display:none;line-height:1.9;white-space:pre-wrap;text-align:center;padding:20px;background:#fff;border:1px solid #d6b575;border-radius:15px}
 #letter.visible{display:block}
 footer{text-align:center;color:#8e3546;margin:25px}
-</style>
+.snowflake{
+  position:fixed;
+  top:-30px;
+  color:white;
+  font-size:18px;
+  pointer-events:none;
+  z-index:10;
+  animation:fall 8s linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg);opacity:0}
+}
+.day{
+  transition:transform .25s,background .25s;
+}
+.day:active{
+  transform:scale(.88);
+}
+#letter.visible{
+  animation:appear .6s ease;
+}
+@keyframes appear{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}</style>
 </head>
 <body>
 <main>
@@ -155,7 +179,16 @@ function openMessage(n){
  letter.classList.add("visible");
  draw();
 }
-selectCalendar("son");
+function snow(){
+  const s=document.createElement("div");
+  s.className="snowflake";
+  s.textContent="❄";
+  s.style.left=Math.random()*100+"vw";
+  s.style.animationDuration=(5+Math.random()*5)+"s";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),10000);
+}
+setInterval(snow,500);  selectCalendar("son");
 </script>
 </body>
 </html>
